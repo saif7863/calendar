@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Calendar</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="nav">
+
+        <a href="/?month={{ prev_month }}&year={{ prev_year }}">
+            ⬅ Previous
+        </a>
+
+        <a href="/?month={{ next_month }}&year={{ next_year }}">
+            Next ➡
+        </a>
+
+    </div>
+
+    <h1>{{ month }} {{ year }}</h1>
+
+    <!-- Test Link -->
+    <p>
+        <a href="/add-task?day=18">TEST LINK</a>
+    </p>
+
+    <table>
+
+        <tr>
+            <th>Mon</th>
+            <th>Tue</th>
+            <th>Wed</th>
+            <th>Thu</th>
+            <th>Fri</th>
+            <th>Sat</th>
+            <th>Sun</th>
+        </tr>
+
+        {% for week in cal %}
+        <tr>
+
+            {% for day in week %}
+
+            <td
+            {% if day == today_day
+               and month_num == today_month
+               and year == today_year %}
+               class="today"
+            {% endif %}
+            >
+
+                {% if day != 0 %}
+
+                    <a href="/add-task?day={{ day }}&month={{ month_num }}&year={{ year }}">
+                        {{ day }}
+                    </a>
+
+                    <br><br>
+
+                    {% if day in events %}
+
+                        {% for event in events[day] %}
+
+                            <div class="event">
+                                {{ event }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endif %}
+
+            </td>
+
+            {% endfor %}
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
